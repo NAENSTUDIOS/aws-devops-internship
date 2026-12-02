@@ -22,8 +22,8 @@ The security objective is consistent throughout the work: understand where traff
 | [Deploying the containerized e-commerce application](Task-3/) | Docker, private ECR, ECS, RDS PostgreSQL, health checks, and auto scaling | Documented |
 | [Building the production application environment](Task-4/) | ECS redundancy, Multi-AZ RDS, ALB validation, and S3 replication | Documented |
 | [Implementing the multi-tier production deployment](Task-5/) | VPC segmentation, EC2/AMI, ALB, private RDS, ECR, ECS, and auto scaling | Documented |
-| [Automating blue/green ECS deployments](Task-6/) | CodeBuild, ECR, ECS, CodeDeploy, CodePipeline, and ALB traffic shifting | Assignment documented; implementation evidence pending |
-| [Adding pipeline security and observability](Task-7/) | Build scans, AWS Config, VPC Flow Logs, CloudWatch, SNS, and EventBridge | Assignment documented; implementation evidence pending |
+| [Automating blue/green ECS deployments](Task-6/) | CodeBuild, ECR, ECS, CodeDeploy, CodePipeline, and ALB traffic shifting | Pipeline stages verified green; remaining deployment evidence pending |
+| [Adding pipeline security and observability](Task-7/) | Build scans, AWS Config, VPC Flow Logs, CloudWatch, SNS, and EventBridge | Partially evidenced; scan details and handover verification pending |
 
 ## Repository layout
 
@@ -50,7 +50,8 @@ aws-devops-mentorship/
 │   └── Commands.md
 └── Task-7/
     ├── README.md
-    └── Commands.md
+    ├── Commands.md
+    └── screenshots/
 ```
 
 ## Current technical scope
@@ -70,7 +71,7 @@ aws-devops-mentorship/
 
 ## Portfolio note
 
-This repository is intentionally written as an engineering log, not a collection of generic cloud claims. Each completed task records the configuration that was used, the checks that were run, and the limitations of the available evidence. Screenshots for future tasks will be added when those tasks are completed.
+This repository is intentionally written as an engineering log, not a collection of generic cloud claims. Each task records the configuration, checks, and evidence available so far, and calls out what remains unverified. Screenshots are added as evidence is supplied.
 
 ## GitHub About
 

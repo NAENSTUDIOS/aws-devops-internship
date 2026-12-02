@@ -2,7 +2,7 @@
 
 ## Status
 
-This page records the Assignment 6 requirements and implementation plan. The portfolio currently has no Task 6 screenshots, build logs, or deployment evidence, so the AWS resources and successful pipeline run are **not claimed as completed**.
+This page records the Assignment 6 requirements and implementation status. A screenshot now included with Task 7 shows the `nasir-pipeline` Source, Build, and Deploy stages all succeeding. That verifies a green pipeline execution, but does not by itself verify the health endpoint, the traffic-shift details, or all requested Task 6 deliverables.
 
 ## Objective
 
@@ -85,7 +85,7 @@ Grant only the required bucket, ECR, build, deployment, ECS task-definition, Git
 
 ## Validation and evidence
 
-Do not mark this task complete until the following are verified in the target account:
+The supplied all-green pipeline screenshot is recorded in [Task 7 evidence](../Task-7/README.md#evidence-received). Do not mark the remaining Task 6 validation complete until the following are verified in the target account:
 
 - CodeBuild succeeds and the expected commit-tagged image appears in ECR.
 - The initial ECS service has two running tasks and healthy targets.
@@ -94,7 +94,7 @@ Do not mark this task complete until the following are verified in the target ac
 - The ALB serves the changed application, and `/health` returns success with database connectivity.
 - The old revision is retained for the configured period and then terminated.
 
-Capture the assignment's requested evidence: the four tracked files, both target groups, both listeners, IAM roles, ECS deployment controller, successful CodeBuild run, green pipeline, successful CodeDeploy deployment, application after the change, and `/health` response. Store screenshots separately from source files; do not make a ZIP.
+The green pipeline is evidenced; capture the remaining requested evidence: the four tracked files, both target groups, both listeners, IAM roles, ECS deployment controller, successful CodeBuild run, successful CodeDeploy deployment details, application after the change, and `/health` response. Store screenshots separately from source files; do not make a ZIP.
 
 ## Known failure checks
 

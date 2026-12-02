@@ -2,7 +2,7 @@
 
 ## Status
 
-This page records the Assignment 7 requirements and verification plan. No Task 7 pipeline logs, AWS Config results, flow-log status, alarms, dashboard, EventBridge notification, or handover details have been added as evidence, so those outcomes are **not claimed as completed**.
+The supplied screenshots provide partial implementation evidence. They show a successful Source/Build/Deploy pipeline execution, all four requested AWS Config rules, a security-group compliance timeline, the flow-log entry, CloudWatch alarms and dashboard, an enabled EventBridge rule, and a delivered AWS Config alert email. They do not prove every configuration detail required by the assignment; the specific gaps are listed below.
 
 ## Objective
 
@@ -88,15 +88,39 @@ The handover must use the sample referenced by the assignment, but that sample w
 
 Collect the requested screenshots: green pipeline stages, Config rules, security-group resource timeline, active VPC flow log, alarms, dashboard, EventBridge rule, and received notification email. Keep screenshots and text files as separate Drive files, not a ZIP. The final `submission.txt` must contain the verified pipeline name and dashboard name.
 
+## Evidence received
+
+| Area | Evidence visible in the supplied screenshots | Remaining verification |
+|---|---|---|
+| Pipeline | `nasir-pipeline` shows Source, Build, and Deploy all succeeded for commit `e913f44c`. | The screenshot does not show the CodeBuild scan commands or reports; confirm the Terraform, Checkov, Hadolint, npm, and Trivy checks ran in the build. |
+| AWS Config | The four requested managed rules are present and show `Compliant` at capture time. | Recorder settings (all resource types and continuous recording) and delivery-bucket configuration are not shown. |
+| Compliance test | The `nasir-app-sg` resource timeline shows a noncompliant evaluation followed by an all-compliant evaluation. Resource ID: `sg-0bb3bfd5222a53a0c`. | The timeline rows are collapsed, so the screenshot does not show the individual port-22 configuration details. Verify the temporary ingress was removed; the final compliant evaluation is consistent with cleanup. |
+| Flow Logs | VPC `vpc-02ac06c0afc889324` has flow log `fl-05429d580bc8059af`, traffic type `All`, destination `cloud-watch-logs`. | The status and log-group retention are not visible in the captured table; verify `Active` and seven-day retention in the console. |
+| CloudWatch alarms | The screenshot shows the ALB 5xx, blue/green unhealthy-target, ECS CPU, RDS CPU, and RDS free-storage alarms with actions enabled and state `OK`. The free-storage threshold is `2,147,483,648` bytes. | Confirm each alarm's period, evaluation count, missing-data behavior, and SNS topic action in its details. |
+| Dashboard | `nasir-dashboard` shows ALB RequestCount, 5xx, TargetResponseTime, and ECS CPU and memory widgets. | RDS CPU, DatabaseConnections, and FreeStorageSpace widgets are outside the visible screenshot area and need confirmation. The 5xx widget currently shows no data in the captured time range. |
+| EventBridge and SNS | Enabled rule `nasir-config-noncompliant` is listed. The received message is an AWS Config compliance-change event for `restricted-ssh`, with `NON_COMPLIANT` and resource ID `sg-0bb3bfd5222a53a0c`; it was delivered through topic `nasir-alerts`. | Confirm the rule's target and SNS subscription details in the console; the received alert demonstrates delivery for the captured event. |
+| Handover | No handover or submission file was supplied. | Fill in `handover.txt` and `submission.txt` from verified resource details and the required sample format. |
+
+The notification screenshot has been redacted to remove the recipient email address and unsubscribe URL before being stored in this public repository.
+
+## Screenshots
+
+![CodePipeline with Source, Build, and Deploy stages green](screenshots/01-pipeline-all-green.png)
+
+![AWS Config managed rules](screenshots/02-config-rules.png)
+
+![AWS Config security-group resource timeline](screenshots/03-config-resource-timeline.png)
+
+![VPC Flow Logs entry](screenshots/04-vpc-flow-log.png)
+
+![CloudWatch alarms](screenshots/05-cloudwatch-alarms.png)
+
+![CloudWatch dashboard](screenshots/06-cloudwatch-dashboard.png)
+
+![Enabled EventBridge noncompliance rule](screenshots/07-eventbridge-rule.png)
+
+![Redacted AWS Config noncompliance email alert](screenshots/08-config-alert-email-redacted.png)
+
 ## Completion criteria
 
-Mark Task 7 complete only after evidence confirms all of the following:
-
-- All required scans execute in CodeBuild and the pipeline completes Source, Build, and Deploy successfully.
-- AWS Config is recording and each requested managed rule is present.
-- The temporary test change appears in the resource timeline and is evaluated; the temporary ingress is removed.
-- Flow Logs are active and CloudWatch retention is seven days.
-- The email subscription is confirmed; required alarms notify the topic.
-- The dashboard contains all required ALB, ECS, and RDS metrics.
-- The EventBridge rule delivers a noncompliance notification to the confirmed email.
-- Handover and submission values match the live resources.
+Keep Task 7 marked partially evidenced until the remaining verification in the table is complete, the CodeBuild logs confirm the required scans ran, and `handover.txt` and `submission.txt` contain accurate live resource details. Confirm any temporary SSH ingress rule has been removed.

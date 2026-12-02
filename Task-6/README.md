@@ -2,7 +2,7 @@
 
 ## Status
 
-This page records the Assignment 6 requirements and implementation status. A screenshot now included with Task 7 shows the `nasir-pipeline` Source, Build, and Deploy stages all succeeding. That verifies a green pipeline execution, but does not by itself verify the health endpoint, the traffic-shift details, or all requested Task 6 deliverables.
+This page records the Assignment 6 requirements and implementation status. The latest screenshot in [Task 7 evidence](../Task-7/README.md#screenshots) shows the `nasir-pipeline` Source, Build, and Deploy stages all succeeding for commit `e913f44c`. That verifies a green pipeline execution, but does not by itself verify the health endpoint, the traffic-shift details, or all requested Task 6 deliverables.
 
 ## Objective
 

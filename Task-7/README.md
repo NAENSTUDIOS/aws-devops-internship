@@ -2,7 +2,7 @@
 
 ## Status
 
-The supplied screenshots provide partial implementation evidence. They show a successful Source/Build/Deploy pipeline execution, all four requested AWS Config rules, a security-group compliance timeline, the flow-log entry, CloudWatch alarms and dashboard, an enabled EventBridge rule, and a delivered AWS Config alert email. They do not prove every configuration detail required by the assignment; the specific gaps are listed below.
+The updated screenshots provide partial implementation evidence: a successful Source/Build/Deploy pipeline execution, all four requested AWS Config rules, a security-group compliance timeline, a VPC flow-log entry, CloudWatch alarms and dashboard, an enabled EventBridge rule, and the resulting AWS Config alert email. A separate screenshot shows the SNS subscription-confirmation email, but not that its confirmation link was followed. The screenshots do not prove every configuration detail required by the assignment; the specific gaps are listed below.
 
 ## Objective
 
@@ -94,11 +94,11 @@ Collect the requested screenshots: green pipeline stages, Config rules, security
 |---|---|---|
 | Pipeline | `nasir-pipeline` shows Source, Build, and Deploy all succeeded for commit `e913f44c`. | The screenshot does not show the CodeBuild scan commands or reports; confirm the Terraform, Checkov, Hadolint, npm, and Trivy checks ran in the build. |
 | AWS Config | The four requested managed rules are present and show `Compliant` at capture time. | Recorder settings (all resource types and continuous recording) and delivery-bucket configuration are not shown. |
-| Compliance test | The `nasir-app-sg` resource timeline shows a noncompliant evaluation followed by an all-compliant evaluation. Resource ID: `sg-0bb3bfd5222a53a0c`. | The timeline rows are collapsed, so the screenshot does not show the individual port-22 configuration details. Verify the temporary ingress was removed; the final compliant evaluation is consistent with cleanup. |
-| Flow Logs | VPC `vpc-02ac06c0afc889324` has flow log `fl-05429d580bc8059af`, traffic type `All`, destination `cloud-watch-logs`. | The status and log-group retention are not visible in the captured table; verify `Active` and seven-day retention in the console. |
-| CloudWatch alarms | The screenshot shows the ALB 5xx, blue/green unhealthy-target, ECS CPU, RDS CPU, and RDS free-storage alarms with actions enabled and state `OK`. The free-storage threshold is `2,147,483,648` bytes. | Confirm each alarm's period, evaluation count, missing-data behavior, and SNS topic action in its details. |
-| Dashboard | `nasir-dashboard` shows ALB RequestCount, 5xx, TargetResponseTime, and ECS CPU and memory widgets. | RDS CPU, DatabaseConnections, and FreeStorageSpace widgets are outside the visible screenshot area and need confirmation. The 5xx widget currently shows no data in the captured time range. |
-| EventBridge and SNS | Enabled rule `nasir-config-noncompliant` is listed. The received message is an AWS Config compliance-change event for `restricted-ssh`, with `NON_COMPLIANT` and resource ID `sg-0bb3bfd5222a53a0c`; it was delivered through topic `nasir-alerts`. | Confirm the rule's target and SNS subscription details in the console; the received alert demonstrates delivery for the captured event. |
+| Compliance test | The `nasir-app-sg` resource timeline shows a `1 Noncompliant rule(s)` event at 13:13:06 followed by `All compliant` at 13:17:37 on November 27, 2026. Resource ID: `sg-0bb3bfd5222a53a0c`. | The timeline rows are collapsed, so the screenshot does not show the individual port-22 configuration details. Verify the temporary ingress was removed; the final compliant evaluation is consistent with cleanup. |
+| Flow Logs | VPC `vpc-02ac06c0afc889324` lists flow log `fl-05429d580bc8059af`, traffic type `All`, destination `cloud-watch-logs`. | The status and log-group retention are not visible in the captured table; verify `Active` and seven-day retention in the console. |
+| CloudWatch alarms | The alarm list shows the ALB 5xx, blue/green unhealthy-target, ECS CPU, RDS CPU, and RDS free-storage alarms with actions enabled and state `OK`. The visible conditions include a free-storage threshold of `2,147,483,648` bytes, 2 datapoints within 3 minutes for ALB 5xx, target health, and CPU alarms, and 1 datapoint within 5 minutes for free storage. | Confirm each alarm's metric statistic, period, evaluation count, missing-data behavior, and SNS topic action in its details. |
+| Dashboard | The visible portion of `nasir-dashboard` shows ALB RequestCount, 5xx, TargetResponseTime, and ECS CPU and memory widgets. | RDS CPU, DatabaseConnections, and FreeStorageSpace widgets are outside the visible screenshot area and need confirmation. The 5xx widget currently shows no data in the captured time range. |
+| EventBridge and SNS | Enabled rule `nasir-config-noncompliant` is listed on the default bus. The received message is an AWS Config compliance-change event for `restricted-ssh`, with `NON_COMPLIANT` and resource ID `sg-0bb3bfd5222a53a0c`; it was delivered through topic `nasir-alerts`. A separate screenshot shows the SNS subscription-confirmation email and topic ARN. | The EventBridge screenshot does not show the event pattern or target configuration. The confirmation screenshot shows the confirmation link, not a completed subscription; verify subscription status and rule target in the console. |
 | Handover | No handover or submission file was supplied. | Fill in `handover.txt` and `submission.txt` from verified resource details and the required sample format. |
 
 The notification screenshot has been redacted to remove the recipient email address and unsubscribe URL before being stored in this public repository.
@@ -120,6 +120,8 @@ The notification screenshot has been redacted to remove the recipient email addr
 ![Enabled EventBridge noncompliance rule](screenshots/07-eventbridge-rule.png)
 
 ![Redacted AWS Config noncompliance email alert](screenshots/08-config-alert-email-redacted.png)
+
+![SNS subscription-confirmation email](screenshots/09-sns-subscription-confirmation.png)
 
 ## Completion criteria
 

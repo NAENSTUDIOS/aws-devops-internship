@@ -22,8 +22,8 @@ The security objective is consistent throughout the work: understand where traff
 | [Deploying the containerized e-commerce application](Task-3/) | Docker, private ECR, ECS, RDS PostgreSQL, health checks, and auto scaling | Documented |
 | [Building the production application environment](Task-4/) | ECS redundancy, Multi-AZ RDS, ALB validation, and S3 replication | Documented |
 | [Implementing the multi-tier production deployment](Task-5/) | VPC segmentation, EC2/AMI, ALB, private RDS, ECR, ECS, and auto scaling | Documented |
-| Task-6 | Reserved for the next project stage | Planned |
-| Task-7 | Reserved for the next project stage | Planned |
+| [Automating blue/green ECS deployments](Task-6/) | CodeBuild, ECR, ECS, CodeDeploy, CodePipeline, and ALB traffic shifting | Assignment documented; implementation evidence pending |
+| [Adding pipeline security and observability](Task-7/) | Build scans, AWS Config, VPC Flow Logs, CloudWatch, SNS, and EventBridge | Assignment documented; implementation evidence pending |
 
 ## Repository layout
 
@@ -46,7 +46,11 @@ aws-devops-mentorship/
 │   └── screenshots/
 ├── Task-5/
 ├── Task-6/
+│   ├── README.md
+│   └── Commands.md
 └── Task-7/
+    ├── README.md
+    └── Commands.md
 ```
 
 ## Current technical scope
@@ -60,6 +64,8 @@ aws-devops-mentorship/
 - PostgreSQL on Amazon RDS with Multi-AZ configuration
 - Application Load Balancer validation
 - S3 cross-region replication from Mumbai to Singapore
+- Blue/green deployment and CI/CD pipeline design for ECS
+- Infrastructure compliance, network flow logging, alarms, and dashboards
 - Evidence-based troubleshooting with AWS CLI and ECS Exec
 
 ## Portfolio note

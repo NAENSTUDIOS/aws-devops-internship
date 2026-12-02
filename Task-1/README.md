@@ -79,8 +79,8 @@ This task showed me that cloud security starts with small operational decisions.
 - [`evidence/ips.txt`](evidence/ips.txt) — recorded staging and production host addresses from the exercise.
 - [`evidence/singapore-dr-estimate.pdf`](evidence/singapore-dr-estimate.pdf) — Singapore disaster-recovery cost estimate.
 
-The evidence files are retained for portfolio context. They are not credentials and should not be used as a replacement for DNS, IAM, security-group, or service-health validation.
+These original evidence files are retained. The IP addresses are historical exercise data, not verified current endpoints; confirm that any related resources are released before relying on or sharing them. They are not credentials and do not replace DNS, IAM, security-group, or service-health validation.
 
 ## Status
 
-Task 1 is documented from the learning activities and evidence retained in this repository. Console and terminal screenshots can be added later if they become available.
+Task 1 is documented from the learning activities and evidence retained in this repository. No console or terminal screenshots are included for this exercise.

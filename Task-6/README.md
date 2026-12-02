@@ -2,7 +2,7 @@
 
 ## Status
 
-This page records the Assignment 6 requirements and implementation status. The all-green `nasir-pipeline` execution is captured in the [Task 6 screenshots](#screenshots) and in [Task 7 evidence](../Task-7/README.md#screenshots). A green pipeline alone does not verify the health endpoint, traffic-shift details, or every requested Task 6 deliverable.
+**Evidence status: partial.** The screenshots record successful pipeline/deployment steps, the application, and a database-connected health response. They are point-in-time captures; the capture dates are not consistently recorded, and they do not prove that the AWS resources are still active or that every assignment acceptance criterion passed.
 
 ## Objective
 
@@ -85,16 +85,19 @@ Grant only the required bucket, ECR, build, deployment, ECS task-definition, Git
 
 ## Validation and evidence
 
-The supplied all-green pipeline screenshot is recorded in [Task 7 evidence](../Task-7/README.md#evidence-received). Do not mark the remaining Task 6 validation complete until the following are verified in the target account:
+The status below is limited to evidence retained in this repository. Do not mark a pending item complete based only on a green pipeline screenshot.
 
-- CodeBuild succeeds and the expected commit-tagged image appears in ECR.
-- The initial ECS service has two running tasks and healthy targets.
-- The pipeline's Source, Build, and Deploy stages all succeed after a push to `main`.
-- The CodeDeploy deployment shows traffic moved to the replacement target group.
-- The ALB serves the changed application, and `/health` returns success with database connectivity.
-- The old revision is retained for the configured period and then terminated.
+| Acceptance check | Evidence in this repository | Status / next evidence |
+|---|---|---|
+| Source, Build, and Deploy pipeline stages succeed | Green pipeline screenshot; Task 7 records commit `e913f44c` | Observed in screenshot; retain the CodePipeline execution details or logs for a dated record |
+| CodeBuild publishes a commit-tagged image to ECR | Build and deployment screenshots; no ECR tag/digest proof is recorded | **Pending:** capture the ECR image tag and digest for the same commit |
+| Initial ECS service has two running tasks and healthy targets | ECS controller, target-group, and task screenshots | **Partially evidenced:** capture one timestamped service/task and target-health view for the initial deployment |
+| Blue/green deployment shifts production traffic to the replacement task set | Successful CodeDeploy screenshot and target-group screenshots | **Partially evidenced:** capture the deployment traffic-shift result and active target set together |
+| Changed application responds through ALB and `/health` confirms database connectivity | Application and health-response screenshots | Observed in screenshots; timestamp/current status not established |
+| Previous task set remains for the configured wait and is then terminated | No retained evidence of the post-wait cleanup | **Pending:** capture the deployment configuration and post-wait task-set state |
+| Assignment submission details are complete | No `submission.txt` or verified handover details are included here | **Pending:** record verified values in the assignment's required submission location; do not invent missing values |
 
-The screenshots below cover the requested repository files, AWS configuration, build and deployment results, application, and health endpoint. They do not by themselves confirm that the commit-tagged image appears in ECR or that the old revision is terminated after the configured wait; keep those checks pending until verified in AWS. Store screenshots separately from source files; do not make a ZIP.
+Screenshots remain in this repository and are not replaced by this status table. Store additional screenshots separately from source files; do not make a ZIP.
 
 ### Screenshots
 

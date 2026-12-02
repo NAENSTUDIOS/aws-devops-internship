@@ -8,9 +8,16 @@ Set the deployment region and account-specific registry values:
 
 ```bash
 export AWS_REGION=ap-south-1
-export AWS_ACCOUNT_ID=<account-id>
+export AWS_ACCOUNT_ID="<account-id>"
 export ECR_REPOSITORY=e-com-app
-export ECR_REGISTRY=${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com
+export ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+export IMAGE_TAG="$(git rev-parse --verify HEAD)"
+```
+
+For a reproducible release, build from a clean, committed revision and configure the ECR repository to reject tag overwrites:
+
+```bash
+test -z "$(git status --porcelain)" || { echo "Commit or stash changes before tagging the image"; exit 1; }
 ```
 
 Authenticate Docker with the private ECR registry:
@@ -37,13 +44,13 @@ docker images
 Tag the image for ECR:
 
 ```bash
-docker tag ecommerce-app:latest "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
+docker tag ecommerce-app:latest "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
 ```
 
 Push the image to the private repository:
 
 ```bash
-docker push "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
+docker push "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
 ```
 
 Run the application locally for health validation:
@@ -104,7 +111,7 @@ Inspect the pushed image:
 ```bash
 aws ecr describe-images \
   --repository-name e-com-app \
-  --image-ids imageTag=latest \
+  --image-ids "imageTag=$IMAGE_TAG" \
   --region "$AWS_REGION"
 ```
 
@@ -200,7 +207,7 @@ Check the image digest and active status in ECR:
 ```bash
 aws ecr describe-images \
   --repository-name e-com-app \
-  --image-ids imageTag=latest \
+  --image-ids "imageTag=$IMAGE_TAG" \
   --query 'imageDetails[0].{tag:imageTags[0],digest:imageDigest,status:imageScanStatus.status,size:imageSizeInBytes}' \
   --region "$AWS_REGION"
 ```

@@ -31,6 +31,8 @@ The captured AWS console evidence shows:
 - Service auto scaling range: `2–4` tasks
 - CPU target-tracking policy: `50%`
 
+The captured exercise used the mutable `latest` tag. The historical screenshots are retained as evidence, but `latest` does not identify a reproducible build. For future releases, use an immutable commit-SHA tag, enable ECR tag immutability, and record the pushed image digest alongside the deployment result.
+
 ## Architecture I implemented
 
 I used two connected flows: one to move the application image into AWS, and one to serve user traffic through the running application.
@@ -142,7 +144,7 @@ Docker build
   -> Health-check validation
 ```
 
-The ECR screenshot confirms an active `e-com-app:latest` image with a recorded digest. The ECS screenshot confirms a successful deployment with two running tasks and no pending tasks.
+The ECR screenshot confirms an active `e-com-app:latest` image with a recorded digest at capture time. The ECS screenshot confirms a successful deployment with two running tasks and no pending tasks at capture time. These are point-in-time observations, not current live status.
 
 ## Database configuration
 
@@ -216,7 +218,7 @@ Troubleshooting was completed by checking task status, validating configuration 
 
 ## Solutions I applied
 
-- Standardized the image as `e-com-app:latest` in the private ECR repository.
+- Used the `e-com-app:latest` tag for the captured exercise; use a unique immutable tag for future releases.
 - Updated the ECS task configuration with the required application and database variables.
 - Restricted database access to the application security group on PostgreSQL port `5432`.
 - Used `/health` as the application and target-group health endpoint.
@@ -234,7 +236,7 @@ Troubleshooting was completed by checking task status, validating configuration 
 
 ## Professional Summary
 
-Task 3 delivered a running, database-backed e-commerce service on AWS. The application image was stored in a private ECR repository, deployed through ECS task definition revision `2`, and maintained by an active service with two running tasks. The deployment was further hardened with segmented security-group access, load-balancer health checks, and CPU-based ECS auto scaling from two to four tasks.
+Task 3 documents a database-backed e-commerce service observed running on AWS at the time of capture. The screenshots record a private ECR image, ECS task definition revision `2`, two running tasks, security-group boundaries, load-balancer health checks, and CPU-based ECS auto scaling from two to four tasks. The image used a mutable tag, and this repository does not include the application source or infrastructure code needed to reproduce the deployment.
 
 ## Screenshots
 

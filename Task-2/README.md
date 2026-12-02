@@ -12,11 +12,9 @@ I created the AWS foundation required to run an application safely. I worked wit
 - Security-group rules for HTTP `80`, HTTPS `443`, SSH `22`, and application traffic.
 - IAM users, roles, and policies with least-privilege access as the design goal.
 - An Amazon Linux EC2 instance associated with the required security group.
-- An Application Load Balancer endpoint:
+- An Application Load Balancer endpoint used for the exercise (the historical DNS name is omitted here because its current status is unknown).
 
-```text
-http://prod-alb-1957656459.ap-south-1.elb.amazonaws.com
-```
+Use the current ALB DNS name from the intended AWS account when repeating this check; do not rely on a historical endpoint.
 
 ## Architecture I designed
 
@@ -49,11 +47,11 @@ The public path handled application traffic through the load balancer and Intern
 
 ```bash
 ping <host>
-curl http://prod-alb-1957656459.ap-south-1.elb.amazonaws.com
+curl "http://<CURRENT-ALB-DNS-NAME>"
 ssh <user>@<host>
 ```
 
-I used these checks to confirm that the host was reachable, that the public HTTP path responded, and that I could administer the EC2 instance through the intended access method.
+Obtain the current ALB DNS name from AWS before running the `curl` check; historical endpoints are intentionally not published here. I used these checks to confirm that the host was reachable, that the public HTTP path responded, and that I could administer the EC2 instance through the intended access method.
 
 ## What I learned
 
@@ -69,4 +67,4 @@ I separated public and private network areas, restricted administrative access t
 
 ## Status
 
-Task 2 is documented from the infrastructure configuration, endpoint, and validation details retained for this environment. Additional console screenshots can be added when available.
+Task 2 is documented from the infrastructure configuration, endpoint, and validation details retained for this environment. No console screenshots are included, so the configuration and endpoint are not independently evidenced in this repository.

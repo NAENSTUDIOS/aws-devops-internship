@@ -2,7 +2,7 @@
 
 ## Status
 
-The updated screenshots provide partial implementation evidence: a successful Source/Build/Deploy pipeline execution, all four requested AWS Config rules, a security-group compliance timeline, a VPC flow-log entry, CloudWatch alarms and dashboard, an enabled EventBridge rule, and the resulting AWS Config alert email. A separate screenshot shows the SNS subscription-confirmation email, but not that its confirmation link was followed. The screenshots do not prove every configuration detail required by the assignment; the specific gaps are listed below.
+**Evidence status: partial.** Screenshots show a successful Source/Build/Deploy pipeline execution, the four requested AWS Config rules, a compliance timeline, a VPC Flow Logs entry, CloudWatch alarms and a dashboard, an enabled EventBridge rule, and an AWS Config alert email. A separate screenshot shows the SNS subscription-confirmation email, but not that the link was followed. These are point-in-time captures, not live verification; the gaps below remain open.
 
 ## Objective
 
@@ -90,15 +90,17 @@ Collect the requested screenshots: green pipeline stages, Config rules, security
 
 ## Evidence received
 
+The date below is included only where it is visible in the supplied evidence; other screenshot capture dates are not recorded here.
+
 | Area | Evidence visible in the supplied screenshots | Remaining verification |
 |---|---|---|
-| Pipeline | `nasir-pipeline` shows Source, Build, and Deploy all succeeded for commit `e913f44c`. | The screenshot does not show the CodeBuild scan commands or reports; confirm the Terraform, Checkov, Hadolint, npm, and Trivy checks ran in the build. |
+| Pipeline | `nasir-pipeline` shows Source, Build, and Deploy all succeeded for commit `e913f44c`. | The screenshot does not show CodeBuild scan commands or reports; retain the build log/report proving Terraform, Checkov, Hadolint, npm, and Trivy checks ran. |
 | AWS Config | The four requested managed rules are present and show `Compliant` at capture time. | Recorder settings (all resource types and continuous recording) and delivery-bucket configuration are not shown. |
-| Compliance test | The `nasir-app-sg` resource timeline shows a `1 Noncompliant rule(s)` event at 13:13:06 followed by `All compliant` at 13:17:37 on November 27, 2026. Resource ID: `sg-0bb3bfd5222a53a0c`. | The timeline rows are collapsed, so the screenshot does not show the individual port-22 configuration details. Verify the temporary ingress was removed; the final compliant evaluation is consistent with cleanup. |
-| Flow Logs | VPC `vpc-02ac06c0afc889324` lists flow log `fl-05429d580bc8059af`, traffic type `All`, destination `cloud-watch-logs`. | The status and log-group retention are not visible in the captured table; verify `Active` and seven-day retention in the console. |
+| Compliance test | The security-group timeline shows a noncompliant event at 13:13:06 followed by `All compliant` at 13:17:37 on November 27, 2026. | The timeline rows are collapsed, so the screenshot does not show the individual port-22 configuration details. Verify the temporary ingress was removed; the final compliant evaluation is consistent with cleanup. |
+| Flow Logs | The VPC flow-log screenshot shows traffic type `All` and CloudWatch Logs as the destination. | The status and log-group retention are not visible in the captured table; verify `Active` and seven-day retention in the console. |
 | CloudWatch alarms | The alarm list shows the ALB 5xx, blue/green unhealthy-target, ECS CPU, RDS CPU, and RDS free-storage alarms with actions enabled and state `OK`. The visible conditions include a free-storage threshold of `2,147,483,648` bytes, 2 datapoints within 3 minutes for ALB 5xx, target health, and CPU alarms, and 1 datapoint within 5 minutes for free storage. | Confirm each alarm's metric statistic, period, evaluation count, missing-data behavior, and SNS topic action in its details. |
 | Dashboard | The visible portion of `nasir-dashboard` shows ALB RequestCount, 5xx, TargetResponseTime, and ECS CPU and memory widgets. | RDS CPU, DatabaseConnections, and FreeStorageSpace widgets are outside the visible screenshot area and need confirmation. The 5xx widget currently shows no data in the captured time range. |
-| EventBridge and SNS | Enabled rule `nasir-config-noncompliant` is listed on the default bus. The received message is an AWS Config compliance-change event for `restricted-ssh`, with `NON_COMPLIANT` and resource ID `sg-0bb3bfd5222a53a0c`; it was delivered through topic `nasir-alerts`. A separate screenshot shows the SNS subscription-confirmation email and topic ARN. | The EventBridge screenshot does not show the event pattern or target configuration. The confirmation screenshot shows the confirmation link, not a completed subscription; verify subscription status and rule target in the console. |
+| EventBridge and SNS | Enabled rule `nasir-config-noncompliant` is listed on the default bus. The received message is an AWS Config compliance-change event for `restricted-ssh` with `NON_COMPLIANT`; it was delivered through topic `nasir-alerts`. A separate screenshot shows the SNS subscription-confirmation email. | The EventBridge screenshot does not show the event pattern or target configuration. The confirmation screenshot shows the confirmation link, not a completed subscription; verify subscription status and rule target in the console. |
 | Handover | No handover or submission file was supplied. | Fill in `handover.txt` and `submission.txt` from verified resource details and the required sample format. |
 
 The notification screenshot has been redacted to remove the recipient email address and unsubscribe URL before being stored in this public repository.
@@ -125,4 +127,4 @@ The notification screenshot has been redacted to remove the recipient email addr
 
 ## Completion criteria
 
-Keep Task 7 marked partially evidenced until the remaining verification in the table is complete, the CodeBuild logs confirm the required scans ran, and `handover.txt` and `submission.txt` contain accurate live resource details. Confirm any temporary SSH ingress rule has been removed.
+Keep Task 7 marked partially evidenced until the remaining verification in the table is complete, CodeBuild logs confirm the required scans ran, the SNS subscription and EventBridge target are verified, and the required handover/submission details are completed in their intended location. Confirm any temporary SSH ingress rule has been removed. Do not copy AWS account IDs, resource IDs, endpoint hostnames, or secrets into public notes unless they are necessary and approved for publication.

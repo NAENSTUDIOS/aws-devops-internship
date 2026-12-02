@@ -1,6 +1,6 @@
-# Building the Production E-Commerce Environment
+# Building a Production-Style E-Commerce Environment
 
-[![AWS](https://img.shields.io/badge/AWS-Production%20Environment-orange?logo=amazon-aws)](https://aws.amazon.com/)
+[![AWS](https://img.shields.io/badge/AWS-Production--Style%20Environment-orange?logo=amazon-aws)](https://aws.amazon.com/)
 [![Amazon ECS](https://img.shields.io/badge/Amazon%20ECS-2%2F2%20Running-FF9900?logo=amazon-aws)](https://aws.amazon.com/ecs/)
 [![Amazon RDS](https://img.shields.io/badge/Amazon%20RDS-PostgreSQL-527FFF?logo=amazon-aws)](https://aws.amazon.com/rds/)
 [![Amazon S3](https://img.shields.io/badge/Amazon%20S3-Cross--Region%20Replication-569A31?logo=amazon-aws)](https://aws.amazon.com/s3/)
@@ -13,9 +13,11 @@ I extended the e-commerce deployment into a more production-oriented environment
 
 I ran the application as an ECS service with two active tasks, connected it to an encrypted Multi-AZ RDS PostgreSQL database, and validated the database from inside a running ECS task. I also uploaded an object to an S3 bucket in Mumbai and configured replication to Singapore. Finally, I checked the application through the ALB instead of validating only individual AWS resources.
 
-## Evidence Summary
+## Evidence recorded in the screenshots
 
-| Area | Verified result |
+The following are point-in-time observations from the retained screenshots, not live AWS status checks.
+
+| Area | Recorded result |
 |---|---|
 | AWS Region | `ap-south-1` — Asia Pacific (Mumbai) |
 | RDS instance | `ecomdb`, PostgreSQL, status `Available` |
@@ -26,9 +28,9 @@ I ran the application as an ECS service with two active tasks, connected it to a
 | ECS tasks | `2 desired`, `2 running`, `0 pending` |
 | ECS deployment | `Success` |
 | Database validation | `SELECT COUNT(*) FROM products;` returned `12` |
-| S3 Mumbai bucket | `ecom-uploads-mumbai-584860296694` |
+| S3 Mumbai bucket | Private bucket used for the exercise (name omitted) |
 | S3 upload | `test-file.txt`, `13.0 B`, succeeded |
-| S3 Singapore bucket | `ecom-uploads-singapore-584860296694` |
+| S3 Singapore bucket | Private destination bucket used for the exercise (name omitted) |
 | Replication rule | `mumbai-to-singapore`, enabled |
 | ALB validation | ALB hostname returned the Shop application HTML |
 
@@ -103,8 +105,8 @@ The application tier runs two ECS tasks for redundancy. The database tier uses M
 
 ### S3
 
-- Source bucket: `ecom-uploads-mumbai-584860296694`
-- Destination bucket: `ecom-uploads-singapore-584860296694`
+- Source bucket: private Mumbai bucket (name omitted)
+- Destination bucket: private Singapore bucket (name omitted)
 - Replication rule: `mumbai-to-singapore`
 - Replication status: `Enabled`
 - Test object: `test-file.txt`
@@ -117,7 +119,7 @@ The application tier runs two ECS tasks for redundancy. The database tier uses M
 4. Ran the e-commerce application as an ECS service in `ecom-cluster`.
 5. Maintained two running ECS tasks through `e-com-service`.
 6. Connected to RDS from an ECS task using ECS Exec and Node.js PostgreSQL client code.
-7. Created Mumbai and Singapore S3 buckets for application uploads and disaster recovery.
+7. Created private Mumbai and Singapore S3 buckets for application uploads and disaster recovery.
 8. Uploaded `test-file.txt` to the Mumbai bucket.
 9. Enabled the `mumbai-to-singapore` S3 replication rule.
 10. Validated application delivery through the ALB hostname.
@@ -130,10 +132,10 @@ The RDS console confirms the following connection details:
 Database: shop
 Username: appuser
 Port: 5432
-Endpoint: ecomdb.cxweesk666j4.ap-south-1.rds.amazonaws.com
+Endpoint: <RDS-ENDPOINT>
 ```
 
-The endpoint is included because it is visible in the supplied screenshot. Database passwords and other secrets are intentionally excluded.
+The RDS endpoint is omitted because it is account-specific and its current status is unknown. Use the current endpoint from the intended AWS account when repeating the exercise. Database passwords and other secrets are intentionally excluded.
 
 ## Database validation I performed
 
@@ -151,16 +153,16 @@ This confirms that the running application environment could reach RDS and read 
 The ALB hostname was queried with `curl`:
 
 ```text
-http://ecom-alb-new-56207691.ap-south-1.elb.amazonaws.com
+http://<CURRENT-ALB-DNS-NAME>
 ```
 
-The response returned the Shop application HTML, including the page title `Shop hehe | DevOps Shop` and the application stylesheet reference. This verifies that traffic reached the deployed application through the load balancer.
+The response returned the Shop application HTML, including the page title `Shop hehe | DevOps Shop` and the application stylesheet reference. This records the result observed at capture time; the historical ALB DNS name is omitted because its current status is unknown.
 
 ## S3 upload and replication I configured
 
 The Mumbai upload screen shows:
 
-- Destination: `s3://ecom-uploads-mumbai-584860296694`
+- Destination: private Mumbai S3 bucket (name omitted)
 - Succeeded: `1 file`, `13.0 B`
 - Failed: `0 files`
 - Object: `test-file.txt`
@@ -171,7 +173,7 @@ The Singapore bucket shows the same object name, and the Mumbai bucket’s Manag
 
 - RDS storage encryption was enabled.
 - RDS Multi-AZ was enabled across `ap-south-1a` and `ap-south-1b`.
-- RDS used the `production-vpc` and `ecom-db-subnet-group`.
+- RDS used a private VPC and DB subnet group.
 - RDS access was controlled by the active `rds-sg` security group.
 - ECS maintained two running tasks instead of relying on a single application task.
 - S3 replication provided a second regional copy of uploaded objects.

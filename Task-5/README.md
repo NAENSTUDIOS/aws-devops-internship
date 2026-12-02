@@ -1,4 +1,4 @@
-# Implementing the Multi-Tier Production Deployment
+# Implementing a Production-Style Multi-Tier Deployment
 
 [![AWS](https://img.shields.io/badge/AWS-ap--south--1-orange?logo=amazon-aws)](https://aws.amazon.com/)
 [![EC2](https://img.shields.io/badge/Amazon%20EC2-AMI%20and%20capacity-orange?logo=amazon-aws)](https://aws.amazon.com/ec2/)
@@ -24,7 +24,7 @@ I progressed the application through two deployment stages:
 8. Enabled ECS service target tracking between two and four tasks.
 9. Validated the final ALB health endpoint with database connectivity.
 
-## Verified Environment
+## Environment recorded in the screenshots
 
 | Component | Evidence |
 |---|---|
@@ -41,7 +41,7 @@ I progressed the application through two deployment stages:
 | RDS instance | `shopdb`, PostgreSQL `15.19`, `db.t4g.micro` |
 | RDS availability | Multi-AZ enabled; public access disabled |
 | ECR repository | `ecom-app` |
-| ECR image | `latest`, active, `77.78 MB` |
+| ECR image | Mutable `latest` tag shown as active, `77.78 MB` |
 | ECS cluster | `ecom-ec2-cluster` |
 | ECS capacity | Two EC2 container instances |
 | ECS service | `ecom-service`, deployment `Success` |
@@ -79,7 +79,7 @@ Target group: ecom-tg
    +--------------------------------------------------------------------+
 ```
 
-The deployment path was prepared on EC2 first and then served through ECS on EC2 capacity. The target group evidence shows two EC2 application targets and two ECS container-instance targets healthy during the transition. The final ALB request was served by the ECS-backed application and returned a connected database status.
+The deployment path was prepared on EC2 first and then served through ECS on EC2 capacity. The target group screenshots show two EC2 application targets and two ECS container-instance targets healthy during the captured transition. The documented ALB request returned a connected database status at capture time; the screenshots do not prove the resources are still running.
 
 ## VPC and network design I implemented
 
@@ -146,14 +146,15 @@ The database was therefore kept private and reachable through the application ne
 
 ## ECR Image
 
-The private ECR repository `ecom-app` contains the `latest` image:
+The private ECR repository `ecom-app` showed an active `latest` image in the captured exercise:
 
-- URI: `584860296694.dkr.ecr.ap-south-1.amazonaws.com/ecom-app:latest`
+- Registry URI: omitted from public text as account-specific
+- Tag: `latest` (mutable; not a reproducible release identifier)
 - Status: `Active`
 - Size: `77.78 MB`
 - Repository: `ecom-app`
 
-The image was available for the ECS task definition used by the final service deployment.
+The image was available for the ECS task definition used by the captured service deployment. For future releases, use a unique commit-SHA tag, enable ECR tag immutability, and record the image digest with deployment evidence.
 
 ## ECS deployment I completed
 
@@ -186,10 +187,10 @@ This keeps a baseline of two tasks for availability while allowing the service t
 
 ## Final validation I performed
 
-The final browser check used the ALB endpoint:
+The final browser check used the ALB endpoint; the account-specific hostname is omitted here:
 
 ```text
-http://ecom-alb-1812614674.ap-south-1.elb.amazonaws.com/health
+http://<CURRENT-ALB-DNS-NAME>/health
 ```
 
 The response confirmed both application and database health:
@@ -203,7 +204,7 @@ The response confirmed both application and database health:
 }
 ```
 
-This is the most important end-to-end result in the task: internet traffic reached the ALB, the ALB reached the ECS-backed application, and the application reached private PostgreSQL successfully.
+This is the end-to-end result recorded at capture time: internet traffic reached the ALB, the ALB reached the ECS-backed application, and the application reached private PostgreSQL. It does not establish current service health or production readiness.
 
 ## Security decisions I made
 
@@ -214,6 +215,7 @@ This is the most important end-to-end result in the task: internet traffic reach
 - EC2 administration used Systems Manager Session Manager rather than a key-pair SSH workflow.
 - The container image was stored in a private ECR repository.
 - Credentials and secrets are excluded from this repository.
+- These screenshots and notes are point-in-time learning evidence, not proof of current resource state.
 
 ## Troubleshooting and engineering decisions
 

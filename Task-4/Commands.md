@@ -8,6 +8,8 @@ Set the deployment region:
 
 ```bash
 export AWS_REGION=ap-south-1
+export MUMBAI_BUCKET="<mumbai-bucket-name>"
+export SINGAPORE_BUCKET="<singapore-bucket-name>"
 ```
 
 Inspect the ECS cluster:
@@ -83,23 +85,23 @@ Upload the test object to the Mumbai bucket:
 
 ```bash
 aws s3 cp test-file.txt \
-  s3://ecom-uploads-mumbai-584860296694/test-file.txt \
-  --region ap-south-1
+  "s3://$MUMBAI_BUCKET/test-file.txt" \
+  --region "$AWS_REGION"
 ```
 
 List the Mumbai bucket:
 
 ```bash
 aws s3 ls \
-  s3://ecom-uploads-mumbai-584860296694 \
-  --region ap-south-1
+  "s3://$MUMBAI_BUCKET" \
+  --region "$AWS_REGION"
 ```
 
 List the Singapore bucket:
 
 ```bash
 aws s3 ls \
-  s3://ecom-uploads-singapore-584860296694 \
+  "s3://$SINGAPORE_BUCKET" \
   --region ap-southeast-1
 ```
 
@@ -107,8 +109,8 @@ Inspect the Mumbai bucket replication configuration:
 
 ```bash
 aws s3api get-bucket-replication \
-  --bucket ecom-uploads-mumbai-584860296694 \
-  --region ap-south-1
+  --bucket "$MUMBAI_BUCKET" \
+  --region "$AWS_REGION"
 ```
 
 ## Load Balancer Validation
@@ -116,7 +118,7 @@ aws s3api get-bucket-replication \
 Request the application through the ALB:
 
 ```bash
-curl http://ecom-alb-new-56207691.ap-south-1.elb.amazonaws.com
+curl "http://<CURRENT-ALB-DNS-NAME>"
 ```
 
 The supplied output returned the Shop application HTML.
@@ -146,9 +148,9 @@ Confirm the uploaded object exists:
 
 ```bash
 aws s3api head-object \
-  --bucket ecom-uploads-mumbai-584860296694 \
+  --bucket "$MUMBAI_BUCKET" \
   --key test-file.txt \
-  --region ap-south-1
+  --region "$AWS_REGION"
 ```
 
 ## Troubleshooting Commands

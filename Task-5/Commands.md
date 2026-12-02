@@ -7,11 +7,21 @@ Commands used or directly represented by the Task-5 implementation evidence. Rep
 ```bash
 export AWS_REGION=ap-south-1
 export AWS_PAGER=""
+export AWS_ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
+export ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+export ECR_REPOSITORY=ecom-app
+export IMAGE_TAG="$(git rev-parse --verify HEAD)"
 ```
 
 ```bash
 aws sts get-caller-identity
 aws configure get region
+```
+
+Use a clean committed revision as the image tag and configure ECR tag immutability. Do not tag an image built from uncommitted changes with a commit SHA:
+
+```bash
+test -z "$(git status --porcelain)" || { echo "Commit or stash changes before tagging the image"; exit 1; }
 ```
 
 ## EC2 and Systems Manager
@@ -63,18 +73,18 @@ Authenticate to the private ECR registry:
 ```bash
 aws ecr get-login-password --region "$AWS_REGION" \
   | docker login --username AWS \
-  --password-stdin 584860296694.dkr.ecr.ap-south-1.amazonaws.com
+  --password-stdin "$ECR_REGISTRY"
 ```
 
 Build, tag, and push the application image:
 
 ```bash
-docker build --platform linux/amd64 -t ecom-app .
-docker tag ecom-app:latest \
-  584860296694.dkr.ecr.ap-south-1.amazonaws.com/ecom-app:latest
-docker push \
-  584860296694.dkr.ecr.ap-south-1.amazonaws.com/ecom-app:latest
+docker build --platform linux/amd64 -t "ecom-app:$IMAGE_TAG" .
+docker tag "ecom-app:$IMAGE_TAG" "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+docker push "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
 ```
+
+Record the image digest returned by ECR and deploy that immutable image reference. These commands illustrate a reproducible future flow; the retained screenshots document the historical `latest` tag.
 
 Verify the image:
 
@@ -126,7 +136,7 @@ aws ecs describe-task-definition \
 Validate the final ALB health endpoint:
 
 ```bash
-curl http://ecom-alb-1812614674.ap-south-1.elb.amazonaws.com/health
+curl "http://<CURRENT-ALB-DNS-NAME>/health"
 ```
 
 Inspect target health:

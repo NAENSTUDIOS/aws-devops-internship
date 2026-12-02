@@ -2,7 +2,7 @@
 
 ## Status
 
-This page records the Assignment 6 requirements and implementation status. The latest screenshot in [Task 7 evidence](../Task-7/README.md#screenshots) shows the `nasir-pipeline` Source, Build, and Deploy stages all succeeding for commit `e913f44c`. That verifies a green pipeline execution, but does not by itself verify the health endpoint, the traffic-shift details, or all requested Task 6 deliverables.
+This page records the Assignment 6 requirements and implementation status. The all-green `nasir-pipeline` execution is captured in the [Task 6 screenshots](#screenshots) and in [Task 7 evidence](../Task-7/README.md#screenshots). A green pipeline alone does not verify the health endpoint, traffic-shift details, or every requested Task 6 deliverable.
 
 ## Objective
 
@@ -94,7 +94,25 @@ The supplied all-green pipeline screenshot is recorded in [Task 7 evidence](../T
 - The ALB serves the changed application, and `/health` returns success with database connectivity.
 - The old revision is retained for the configured period and then terminated.
 
-The green pipeline is evidenced; capture the remaining requested evidence: the four tracked files, both target groups, both listeners, IAM roles, ECS deployment controller, successful CodeBuild run, successful CodeDeploy deployment details, application after the change, and `/health` response. Store screenshots separately from source files; do not make a ZIP.
+The screenshots below cover the requested repository files, AWS configuration, build and deployment results, application, and health endpoint. They do not by themselves confirm that the commit-tagged image appears in ECR or that the old revision is terminated after the configured wait; keep those checks pending until verified in AWS. Store screenshots separately from source files; do not make a ZIP.
+
+### Screenshots
+
+Sensitive AWS account details and the load balancer ARN are obscured in console captures. The task-definition screenshot also has the execution-role ARN, database host, and `DB_PASSWORD` value redacted.
+
+- [Required application repository files](screenshots/01-repo-four-files.png)
+- [Buildspec](screenshots/02-buildspec-yml.png)
+- [Task definition (sensitive values redacted)](screenshots/03-taskdef-json.png)
+- [AppSpec](screenshots/04-appspec-yaml.png)
+- [Target groups](screenshots/05-target-groups.png)
+- [ALB listeners](screenshots/06-alb-listeners.png)
+- [IAM roles](screenshots/07-iam-roles.png)
+- [ECS CodeDeploy blue/green service](screenshots/08-ecs-codedeploy-controller.png)
+- [Successful CodeBuild project](screenshots/09-codebuild-success.png)
+- [Successful Source, Build, and Deploy pipeline stages](screenshots/10-pipeline-green.png)
+- [Successful CodeDeploy deployment and traffic shift](screenshots/11-codedeploy-succeeded.png)
+- [Application after deployment](screenshots/12-app-browser.png)
+- [`/health` response with database connected](screenshots/13-health-db-connected.png)
 
 ## Known failure checks
 
